@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>정봉희 님의 2027년 새해 카드가 도착했습니다.</title>
+  <meta name="description" content="행운 가득, 럭키세븐의 해! 로또 1등 당첨으로 집안을 일으켜봅시다!">
+  <link rel="canonical" href="https://hana96122.github.io/newyear-2027/lotto/">
+
+  <!-- Open Graph (KakaoTalk / messenger preview) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hana96122.github.io/newyear-2027/lotto/">
+  <meta property="og:title" content="정봉희 님의 2027년 새해 카드가 도착했습니다.">
+  <meta property="og:description" content="행운 가득, 럭키세븐의 해! 로또 1등 당첨으로 집안을 일으켜봅시다!">
+  <meta property="og:image" content="https://hana96122.github.io/newyear-2027/lotto/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Have a Wonderful New Year — 행운 가득, 럭키세븐의 해! 로또 1등 당첨으로 집안을 일으켜봅시다!">
+  <meta property="og:locale" content="ko_KR">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="정봉희 님의 2027년 새해 카드가 도착했습니다.">
+  <meta name="twitter:description" content="행운 가득, 럭키세븐의 해! 로또 1등 당첨으로 집안을 일으켜봅시다!">
+  <meta name="twitter:image" content="https://hana96122.github.io/newyear-2027/lotto/og-cover.jpg">
+
+  <meta name="theme-color" content="#9E2F26">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239E2F26'/%3E%3Cpath d='M16 5.5l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z' fill='%23f6efe0'/%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --brick: #9E2F26;
+      --cream: rgba(250, 246, 236, 0.72);
+      --cream-strong: rgba(250, 246, 236, 0.96);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--brick);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 20px;
+      background: var(--brick);
+      font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stage {
+      position: relative;
+      width: min(420px, calc(100vw - 40px), calc((100svh - 96px) * 9 / 16));
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .card video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #ffffff;
+      cursor: pointer;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .control {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.12em;
+      color: var(--cream);
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.3s ease;
+    }
+
+    .control:hover,
+    .control:focus-visible {
+      color: var(--cream-strong);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="card">
+      <video id="card" src="video.mp4" poster="poster.jpg"
+             autoplay muted loop playsinline webkit-playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
+             tabindex="0" role="button" aria-label="2027년 새해 카드 영상 (로또 1등 당첨)">
+        <img src="poster.jpg" alt="정봉희 님의 2027년 새해 카드 — 로또 1등 당첨으로 집안을 일으켜봅시다!" width="1080" height="1920">
+      </video>
+    </div>
+    <button class="control" id="control" type="button" aria-label="영상 일시정지">일시정지</button>
+  </main>
+
+  <script>
+    (function () {
+      var video = document.getElementById('card');
+      var control = document.getElementById('control');
+
+      function play() {
+        var p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {});
+        }
+      }
+
+      function sync() {
+        var paused = video.paused;
+        control.textContent = paused ? '다시 보기' : '일시정지';
+        control.setAttribute('aria-label', paused ? '영상 처음부터 다시 보기' : '영상 일시정지');
+      }
+
+      video.addEventListener('click', function () {
+        if (video.paused) {
+          play();
+        } else {
+          video.pause();
+        }
+      });
+
+      video.addEventListener('keydown', function (e) {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          video.click();
+        }
+      });
+
+      control.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (video.paused) {
+          try { video.currentTime = 0; } catch (err) {}
+          play();
+        } else {
+          video.pause();
+        }
+      });
+
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      video.addEventListener('loadedmetadata', sync);
+      sync();
+      play();
+    })();
+  </script>
+</body>
+</html>
